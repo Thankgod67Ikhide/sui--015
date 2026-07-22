@@ -1,0 +1,53 @@
+---
+title: Address Balances
+description: >-
+  Address balances introduce a canonical balance system for fungible assets tied
+  to Sui addresses.
+keywords:
+  - address balances
+  - migration
+  - coin objects
+  - funds withdrawal
+  - balance transfer
+  - gas payment
+  - SIP-58
+  - fungible assets
+goal:
+  description: >-
+    Reader understands how address balances replace the UTXO-style Coin model
+    with address-owned balances that remove coin-selection complexity
+  requires:
+    - has_frontmatter:
+        - title
+        - description
+      label: Has required frontmatter fields
+    - has_questions: true
+      label: Needs questions for AI search visibility
+    - has_answer: true
+      label: Needs answer summary for AI citation
+builder_paths:
+  - path_id: p2p-payments
+    path_name: P2P Payments / Neomoney
+    step: Address balances
+    stage: Wallets & Funding
+questions:
+  - What is Address Balances in Sui?
+  - What topics does Address Balances cover?
+  - Why should I use address balances?
+answer: >-
+  Address balances introduce a canonical balance system for fungible assets tied
+  to Sui addresses.
+---
+
+Address balances introduce a canonical balance system for fungible assets tied to Sui addresses. This replaces the UTXO-style `Coin<T>` model with direct address-owned balances, simplifying transaction construction and eliminating coin selection complexity.
+
+For the full specification, see [SIP-58: Sui Address Balances](https://github.com/sui-foundation/sips/blob/main/sips/sip-58.md).
+
+Previously, balances on Sui were computed by summing the values of all `Coin<T>` objects owned by an address. With address balances, each address may additionally have one address-owned balance for each currency type `T`. The total balance is the sum of all `Coin<T>` objects plus the address balance value for that coin type.
+
+`Coin<T>` and address balances coexist. Existing coins remain functional and can still be transferred with `transfer::public_transfer`. However, address balances provide significant operational advantages:
+
+- No coin selection logic required.
+- Automatic deposit merging into a single canonical balance.
+- Stateless transaction construction without querying object states.
+- Direct gas payment from SUI address balances.
